@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NFD Librairie - Votre spécialiste des livres éducatifs, trading, santé et développement personnel à Madagascar. Livraison à Antsirabe et toute l'île.">
+    <title>NFD Librairie - Livres Spécialisés</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Merriweather:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #ff6b35;
+            --accent: #00a896;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --success: #28a745;
+            --nf-blue: #2c5aa0;
+            --nf-orange: #ff6b35;
+            --nf-green: #00a896;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f5f7f9;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            font-family: 'Merriweather', serif;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .top-bar {
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange), var(--nf-green));
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .top-bar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange), var(--nf-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--nf-orange);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange), var(--nf-green));
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: var(--nf-blue);
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .header-icons a {
+            color: var(--dark);
+            font-size: 18px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .header-icons a:hover {
+            color: var(--nf-blue);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--nf-orange);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: var(--nf-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1e3f73;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background: var(--nf-orange);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-accent {
+            background: var(--nf-green);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background: #008672;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--nf-blue);
+        }
+        
+        /* Categories Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--nf-blue);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange), var(--nf-green));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--nf-blue);
+        }
+        
+        .category-card h3 {
+            color: var(--nf-blue);
+            margin-bottom: 15px;
+        }
+        
+        /* Featured Books */
+        .books-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .book-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .book-img {
+            height: 300px;
+            background-color: #f1f1f1;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .book-content {
+            padding: 20px;
+        }
+        
+        .book-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .book-author {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--nf-blue);
+            font-size: 1.2rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--light);
+        }
+        
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial:before {
+            content: '\201C';
+            font-size: 5rem;
+            color: #f1f1f1;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-client {
+            display: flex;
+            align-items: center;
+        }
+        
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 15px;
+            overflow: hidden;
+        }
+        
+        .client-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .newsletter-form button {
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange), var(--nf-green));
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--nf-orange);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange));
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Contact Info */
+        .contact-info-section {
+            background-color: var(--light);
+            padding: 40px 0;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--nf-blue);
+        }
+        
+        /* Loading animation */
+        .loading-bar {
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange), var(--nf-green));
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transform: translateX(-100%);
+        }
+        
+        .loading-bar.active {
+            animation: loading 1.5s ease-in-out;
+        }
+        
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--nf-blue), var(--nf-orange));
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 99;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav.active {
+                display: flex;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+            }
+            
+            .top-bar-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .contact-info {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading bar -->
+    <div class="loading-bar" id="loading-bar"></div>
+    
+    <!-- Back to top button -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-container">
+            <div class="contact-info">
+                <a href="https://wa.me/261342029722" target="_blank" aria-label="Contactez-nous sur WhatsApp">
+                    <i class="fab fa-whatsapp"></i> +261 34 20 297 22
+                </a>
+                <a href="mailto:danielandriambololonirina@gmail.com" aria-label="Envoyez-nous un email">
+                    <i class="fas fa-envelope"></i> danielandriambololonirina@gmail.com
+                </a>
+                <a href="#" aria-label="Voir notre adresse">
+                    <i class="fas fa-map-marker-alt"></i> Madagascar Antsirabe
+                </a>
+            </div>
+            <div class="user-actions">
+                <a href="#"><i class="fas fa-user"></i> Mon Compte</a>
+                <a href="#"><i class="fas fa-heart"></i> Favoris</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-open"></i>NFD Librairie
+            </a>
+            
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#">Catégories</a></li>
+                    <li><a href="#">Nouveautés</a></li>
+                    <li><a href="#">Meilleures Ventes</a></li>
+                    <li><a href="#">Événements</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#" aria-label="Rechercher"><i class="fas fa-search"></i></a>
+                <a href="#" aria-label="Panier d'achat">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="mobile-menu-btn" id="menu-toggle" aria-label="Menu mobile">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Votre savoir, notre expertise</h1>
+            <p>Découvrez une sélection de livres spécialisés pour développer vos compétences et nourrir votre curiosité.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#" class="btn btn-primary">Explorer la collection</a>
+                <a href="#" class="btn btn-outline">Nouveautés</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Catégories</h2>
+                <p>Parcourez notre sélection de livres par domaines de spécialisation</p>
+            </div>
+            
+            <div class="categories-container">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Livres Éducatifs</h3>
+                    <p>Ouvrages pédagogiques pour tous les niveaux</p>
+                    <a href="#" class="btn btn-primary">Découvrir</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Santé & Bien-Être</h3>
+                    <p>Conseils pratiques pour une vie saine</p>
+                    <a href="#" class="btn btn-primary">Découvrir</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Trading & Finance</h3>
+                    <p>Stratégies pour réussir en bourse</p>
+                    <a href="#" class="btn btn-primary">Découvrir</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Musique</h3>
+                    <p>Théorie, pratique et histoire musicale</p>
+                    <a href="#" class="btn btn-primary">Découvrir</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Développement Personnel</h3>
+                    <p>Maximisez votre potentiel</p>
+                    <a href="#" class="btn btn-primary">Découvrir</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Livres Romantiques</h3>
+                    <p>Histoires d'amour et romances captivantes</p>
+                    <a href="#" class="btn btn-primary">Découvrir</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <h3>Horreur & Thriller</h3>
+                    <p>Frissons et suspense garantis</p>
+                    <a href="#" class="btn btn-primary">Découvrir</a>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h3>Livres Chrétiens</h3>
+                    <p>Spiritualité et inspiration chrétienne</p>
+                    <a href="#" class="btn btn-primary">Découvrir</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Books -->
+    <section class="section" style="background-color: #fff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Best-Sellers</h2>
+                <p>Les livres les plus populaires de notre collection</p>
+            </div>
+            
+            <div class="books-container">
+                <div class="book-card">
+                    <div class="book-img" style="background-image: url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="book-content">
+                        <h3 class="book-title">L'art du trading quotidien</h3>
+                        <p class="book-author">Par Marc Finance</p>
+                        <p>Maîtrisez les techniques des professionnels pour réussir en bourse.</p>
+                        <div class="book-price">
+                            <span class="price">24,90 €</span>
+                            <a href="#" class="btn btn-secondary add-to-cart" data-book="L'art du trading quotidien" data-price="24.90">Ajouter au panier</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-img" style="background-image: url('https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="book-content">
+                        <h3 class="book-title">Nutrition holistique</h3>
+                        <p class="book-author">Par Dr. Sophie Santé</p>
+                        <p>Une approche complète pour une alimentation saine et équilibrée.</p>
+                        <div class="book-price">
+                            <span class="price">22,50 €</span>
+                            <a href="#" class="btn btn-secondary add-to-cart" data-book="Nutrition holistique" data-price="22.50">Ajouter au panier</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-img" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="book-content">
+                        <h3 class="book-title">Apprendre la guitare en 30 jours</h3>
+                        <p class="book-author">Par Jean Music</p>
+                        <p>Une méthode progressive pour débutants avec exercices pratiques.</p>
+                        <div class="book-price">
+                            <span class="price">19,90 €</span>
+                            <a href="#" class="btn btn-secondary add-to-cart" data-book="Apprendre la guitare en 30 jours" data-price="19.90">Ajouter au panier</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-img" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="book-content">
+                        <h3 class="book-title">Le pouvoir de l'esprit</h3>
+                        <p class="book-author">Par Emma Développement</p>
+                        <p>Techniques pour développer sa concentration et sa productivité.</p>
+                        <div class="book-price">
+                            <span class="price">21,90 €</span>
+                            <a href="#" class="btn btn-secondary add-to-cart" data-book="Le pouvoir de l'esprit" data-price="21.90">Ajouter au panier</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn btn-primary">Voir tous les livres</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Coordonnées</h2>
+                <p>Contactez-nous facilement par l'un des moyens ci-dessous</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p>+261 34 20 297 22</p>
+                    <a href="https://wa.me/261342029722" class="btn btn-accent">Nous écrire</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>danielandriambololonirina@gmail.com</p>
+                    <a href="mailto:danielandriambololonirina@gmail.com" class="btn btn-accent">Envoyer un email</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Adresse</h3>
+                    <p>Madagascar Antsirabe</p>
+                    <a href="#" class="btn btn-accent">Voir sur la carte</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p>Daniel Andria</p>
+                    <a href="https://www.linkedin.com/in/daniel-andria-15875b278" class="btn btn-accent">Visiter le profil</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ce que disent nos clients</h2>
+                <p>Découvrez les expériences de nos lecteurs satisfaits</p>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonial">
+                    <p>"La qualité des livres est exceptionnelle. J'ai particulièrement apprécié les ouvrages sur le trading qui m'ont vraiment aidé à améliorer mes stratégies d'investissement."</p>
+                    <div class="testimonial-client">
+                        <div class="client-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Thomas Martin">
+                        </div>
+                        <div>
+                            <h4>Thomas Martin</h4>
+                            <p>Trader indépendant</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"En tant que professeur, je trouve les livres éducatifs de grande qualité. Les contenus sont bien structurés et parfaitement adaptés à mes besoins pédagogiques."</p>
+                    <div class="testimonial-client">
+                        <div class="client-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Marie Lefebvre">
+                        </div>
+                        <div>
+                            <h4>Marie Lefebvre</h4>
+                            <p>Enseignante</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <p>"Les livres de développement personnel ont changé ma vie. J'ai appris des techniques précieuses pour gérer mon stress et améliorer ma concentration au quotidien."</p>
+                    <div class="testimonial-client">
+                        <div class="client-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="Pierre Dubois">
+                        </div>
+                        <div>
+                            <h4>Pierre Dubois</h4>
+                            <p>Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Restez informé</h2>
+            <p>Inscrivez-vous à notre newsletter pour recevoir des recommandations de lecture et être informé des nouveautés</p>
+            
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Votre adresse email" required>
+                <button type="submit" class="btn btn-secondary">S'inscrire</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>NFD Librairie</h3>
+                    <p>Votre destination pour des livres spécialisés de qualité. Nous proposons une sélection rigoureuse d'ouvrages éducatifs, pratiques et inspirants.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/daniel-andria-15875b278" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/261342029722" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Catégories</h3>
+                    <ul>
+                        <li><a href="#">Livres Éducatifs</a></li>
+                        <li><a href="#">Santé & Bien-Être</a></li>
+                        <li><a href="#">Trading & Finance</a></li>
+                        <li><a href="#">Musique</a></li>
+                        <li><a href="#">Développement Personnel</a></li>
+                        <li><a href="#">Livres Romantiques</a></li>
+                        <li><a href="#">Horreur & Thriller</a></li>
+                        <li><a href="#">Livres Chrétiens</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Informations</h3>
+                    <ul>
+                        <li><a href="#">À propos de nous</a></li>
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Expédition et livraison</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Madagascar Antsirabe</li>
+                        <li><i class="fab fa-whatsapp"></i> +261 34 20 297 22</li>
+                        <li><i class="fas fa-envelope"></i> danielandriambololonirina@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 NFD Librairie. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuBtn = document.getElementById('menu-toggle');
+            const nav = document.getElementById('main-nav');
+            const loadingBar = document.getElementById('loading-bar');
+            const backToTop = document.getElementById('back-to-top');
+            const cartCount = document.querySelector('.cart-count');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const newsletterForm = document.getElementById('newsletter-form');
+            
+            // Show loading bar on page load
+            loadingBar.classList.add('active');
+            setTimeout(() => {
+                loadingBar.classList.remove('active');
+            }, 1500);
+            
+            // Mobile menu toggle
+            menuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                nav.classList.toggle('active');
+            });
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                const isClickInsideNav = nav.contains(event.target);
+                const isClickInsideMenuBtn = menuBtn.contains(event.target);
+                
+                if (!isClickInsideNav && !isClickInsideMenuBtn && nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                }
+            });
+            
+            // Back to top button
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+            
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Cart functionality
+            let cartItems = 0;
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    cartItems++;
+                    cartCount.textContent = cartItems;
+                    
+                    const bookTitle = this.getAttribute('data-book');
+                    const bookPrice = this.getAttribute('data-price');
+                    
+                    // Show confirmation message
+                    const confirmation = document.createElement('div');
+                    confirmation.style.position = 'fixed';
+                    confirmation.style.bottom = '20px';
+                    confirmation.style.left = '50%';
+                    confirmation.style.transform = 'translateX(-50%)';
+                    confirmation.style.backgroundColor = 'var(--nf-green)';
+                    confirmation.style.color = 'white';
+                    confirmation.style.padding = '10px 20px';
+                    confirmation.style.borderRadius = '4px';
+                    confirmation.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+                    confirmation.style.zIndex = '1000';
+                    confirmation.textContent = `"${bookTitle}" a été ajouté au panier!`;
+                    
+                    document.body.appendChild(confirmation);
+                    
+                    setTimeout(() => {
+                        confirmation.style.opacity = '0';
+                        confirmation.style.transition = 'opacity 0.5s';
+                        setTimeout(() => {
+                            document.body.removeChild(confirmation);
+                        }, 500);
+                    }, 3000);
+                });
+            });
+            
+            // Newsletter form
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('input[type="email"]');
+                
+                // Simple validation
+                if (emailInput.value && emailInput.value.includes('@')) {
+                    alert('Merci de vous être inscrit à notre newsletter!');
+                    emailInput.value = '';
+                } else {
+                    alert('Veuillez entrer une adresse email valide.');
+                }
+            });
+            
+            // Lazy loading for images
+            if ('IntersectionObserver' in window) {
+                const lazyImages = document.querySelectorAll('.book-img');
+                
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.style.backgroundImage = img.style.backgroundImage;
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
